@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/bibliotech/src
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 19 items
+
+tests/test_api.py::test_pagina_inicial PASSED                            [  5%]
+tests/test_api.py::test_cadastrar_e_buscar_livro PASSED                  [ 10%]
+tests/test_api.py::test_validacoes_de_livro[isbn-123] PASSED             [ 15%]
+tests/test_api.py::test_validacoes_de_livro[titulo-  ] PASSED            [ 21%]
+tests/test_api.py::test_validacoes_de_livro[autor-] PASSED               [ 26%]
+tests/test_api.py::test_validacoes_de_livro[quantidade-0] PASSED         [ 31%]
+tests/test_api.py::test_validacoes_de_livro[quantidade-abc] PASSED       [ 36%]
+tests/test_api.py::test_validacoes_de_livro[ano-1000] PASSED             [ 42%]
+tests/test_api.py::test_isbn_duplicado PASSED                            [ 47%]
+tests/test_api.py::test_email_invalido_e_duplicado PASSED                [ 52%]
+tests/test_api.py::test_editar_livro_e_leitor PASSED                     [ 57%]
+tests/test_api.py::test_ciclo_emprestimo_devolucao PASSED                [ 63%]
+tests/test_api.py::test_sem_exemplar_disponivel PASSED                   [ 68%]
+tests/test_api.py::test_mesmo_livro_duas_vezes PASSED                    [ 73%]
+tests/test_api.py::test_limite_de_tres PASSED                            [ 78%]
+tests/test_api.py::test_atraso_bloqueia_novo_emprestimo PASSED           [ 84%]
+tests/test_api.py::test_quantidade_menor_que_emprestados PASSED          [ 89%]
+tests/test_api.py::test_exclusao PASSED                                  [ 94%]
+tests/test_api.py::test_erros_de_requisicao PASSED                       [100%]
+
+============================== 19 passed in 0.48s ==============================

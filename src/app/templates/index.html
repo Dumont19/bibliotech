@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BiblioTech</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <h1>BiblioTech</h1>
+  <nav>
+    <button data-aba="painel" class="ativa">Painel</button>
+    <button data-aba="livros">Livros</button>
+    <button data-aba="leitores">Leitores</button>
+    <button data-aba="emprestimos">Empréstimos</button>
+  </nav>
+</header>
+<div id="aviso" role="status" aria-live="polite"></div>
+<main>
+  <section id="painel"><h2>Painel</h2><div id="cartoes"></div></section>
+
+  <section id="livros" hidden>
+    <h2>Livros</h2>
+    <form id="form-livro" novalidate>
+      <input type="hidden" name="id">
+      <label>ISBN<input name="isbn" placeholder="9788535902778"></label>
+      <label>Título<input name="titulo"></label>
+      <label>Autor<input name="autor"></label>
+      <label>Ano<input name="ano" inputmode="numeric"></label>
+      <label>Quantidade<input name="quantidade" inputmode="numeric" value="1"></label>
+      <button>Salvar</button><button type="reset" class="secundario">Limpar</button>
+    </form>
+    <label class="busca">Buscar<input id="busca" placeholder="Título, autor ou ISBN"></label>
+    <div class="rolagem"><table id="tab-livros"></table></div>
+  </section>
+
+  <section id="leitores" hidden>
+    <h2>Leitores</h2>
+    <form id="form-leitor" novalidate>
+      <input type="hidden" name="id">
+      <label>Nome<input name="nome"></label>
+      <label>E-mail<input name="email" type="email"></label>
+      <button>Salvar</button><button type="reset" class="secundario">Limpar</button>
+    </form>
+    <div class="rolagem"><table id="tab-leitores"></table></div>
+  </section>
+
+  <section id="emprestimos" hidden>
+    <h2>Empréstimos</h2>
+    <form id="form-emprestimo" novalidate>
+      <label>Livro<select name="livro_id"></select></label>
+      <label>Leitor<select name="leitor_id"></select></label>
+      <button>Emprestar</button>
+    </form>
+    <div class="rolagem"><table id="tab-emprestimos"></table></div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
